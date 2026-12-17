@@ -1,4 +1,4 @@
-"""CLI: pad an image to a square canvas."""
+"""CLI: compress an image into a new smaller output image."""
 
 from __future__ import annotations
 
@@ -7,12 +7,13 @@ import logging
 import sys
 from pathlib import Path
 
-from pdf_tools.image_pad import pad_image_to_square
+from file_kit.compress_image import compress_image
+from file_kit.formatting import format_bytes
 
 
 def _parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(
-        description="Pad an image to a square canvas with black borders.",
+        description="Compress an image and write a new smaller image.",
     )
     p.add_argument("input", type=Path, help="Input image path")
     p.add_argument(
@@ -20,12 +21,22 @@ def _parse_args() -> argparse.Namespace:
         "--output",
         type=Path,
         required=True,
-        help="Path for the square output image",
+        help="Path for the compressed image",
     )
     p.add_argument(
-        "--size",
+        "--quality",
         type=int,
-        help="Exact square output size in pixels, for example 1024 for 1024x1024.",
+        help="JPEG/WebP quality from 1 (smallest) to 95 (largest). Default: 75.",
+    )
+    p.add_argument(
+        "--max-width",
+        type=int,
+        help="Scale down so width is at most this many pixels.",
+    )
+    p.add_argument(
+        "--max-height",
+        type=int,
+        help="Scale down so height is at most this many pixels.",
     )
     p.add_argument(
         "-v",
@@ -43,10 +54,12 @@ def main() -> int:
         format="%(levelname)s: %(message)s",
     )
     try:
-        width, height, square_width, square_height = pad_image_to_square(
+        input_bytes, output_bytes = compress_image(
             args.input,
             args.output,
-            size=args.size,
+            quality=args.quality,
+            max_width=args.max_width,
+            max_height=args.max_height,
         )
     except (FileNotFoundError, ValueError) as e:
         logging.error("%s", e)
@@ -55,7 +68,10 @@ def main() -> int:
         logging.error("Could not read or write files: %s", e)
         return 1
 
-    print(f"Padded: {width}x{height} -> {square_width}x{square_height}")
+    print(
+        f"Compressed: {format_bytes(input_bytes)} -> {format_bytes(output_bytes)} "
+        f"({output_bytes / input_bytes * 100:.1f}% of original)"
+    )
     return 0
 
 

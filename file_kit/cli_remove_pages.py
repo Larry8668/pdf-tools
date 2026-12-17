@@ -7,7 +7,7 @@ import logging
 import sys
 from pathlib import Path
 
-from pdf_tools.remove_pages import remove_pages
+from file_kit.remove_pages import remove_pages
 
 
 def _parse_args() -> argparse.Namespace:

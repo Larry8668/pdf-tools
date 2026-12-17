@@ -7,7 +7,7 @@ import logging
 import sys
 from pathlib import Path
 
-from pdf_tools.remove_bg import DEFAULT_MODEL, MODELS, model_dir, remove_backgrounds
+from file_kit.remove_bg import DEFAULT_MODEL, MODELS, model_dir, remove_backgrounds
 
 
 def _parse_args() -> argparse.Namespace:
@@ -21,7 +21,7 @@ def _parse_args() -> argparse.Namespace:
         ),
         epilog=(
             f"Models (--model, default {DEFAULT_MODEL}):\n{models}\n\n"
-            f"Models are cached in {model_dir()} (set PDF_TOOLS_MODEL_DIR to change).\n\n"
+            f"Models are cached in {model_dir()} (set FILE_KIT_MODEL_DIR to change).\n\n"
             "Examples:\n"
             "  %(prog)s photo.jpg -o photo.png\n"
             "  %(prog)s photo.jpg --bg-color white --crop -o product.jpg\n"

@@ -7,7 +7,7 @@ import logging
 import sys
 from pathlib import Path
 
-from pdf_tools.render_page import render_page
+from file_kit.render_page import render_page
 
 
 def _parse_args() -> argparse.Namespace:
@@ -66,7 +66,7 @@ def main() -> int:
         print(f"Grid size: {args.grid_size} pixels")
     print(
         "Use pixel coordinates from this image with "
-        f"`pdf-tools redact-area {args.input} --page {args.page} --pixels "
+        f"`file-kit redact-area {args.input} --page {args.page} --pixels "
         '"x0,y0,x1,y1" --scale '
         f"{args.scale:g} -o redacted.pdf`"
     )

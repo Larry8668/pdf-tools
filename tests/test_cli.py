@@ -1,4 +1,4 @@
-"""The `pdf-tools` dispatcher: overview, help, version and typo suggestions."""
+"""The `file-kit` dispatcher: overview, help, version and typo suggestions."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from pdf_tools.cli import COMMANDS, main
+from file_kit.cli import COMMANDS, main
 
 
 def test_overview_lists_every_command(capsys):
@@ -20,7 +20,7 @@ def test_overview_lists_every_command(capsys):
 
 def test_version(capsys):
     assert main(["--version"]) == 0
-    assert capsys.readouterr().out.startswith("pdf-tools ")
+    assert capsys.readouterr().out.startswith("file-kit ")
 
 
 def test_unknown_command_suggests_closest(capsys):
@@ -33,8 +33,8 @@ def test_every_command_has_help(name):
     # The installed entry point in a subprocess, because each tool's argparse exits
     # the interpreter on --help (and `python -m` would change the usage line).
     result = subprocess.run(
-        [Path(sys.executable).parent / "pdf-tools", "help", name],
+        [Path(sys.executable).parent / "file-kit", "help", name],
         capture_output=True, text=True,
     )
     assert result.returncode == 0, result.stderr
-    assert f"usage: pdf-tools {name}" in result.stdout
+    assert f"usage: file-kit {name}" in result.stdout

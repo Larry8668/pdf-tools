@@ -7,8 +7,8 @@ import logging
 import sys
 from pathlib import Path
 
-from pdf_tools.compress import compress_pdf
-from pdf_tools.formatting import format_bytes
+from file_kit.compress import compress_pdf
+from file_kit.formatting import format_bytes
 
 
 def _parse_args() -> argparse.Namespace:

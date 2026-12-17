@@ -7,7 +7,7 @@ import logging
 import sys
 from pathlib import Path
 
-from pdf_tools.edit_text import edit_text
+from file_kit.edit_text import edit_text
 
 _FIT_NOTES = {
     "shifted": "rest of the line moved to fit",
@@ -34,7 +34,7 @@ def _parse_args() -> argparse.Namespace:
             '  %(prog)s form.pdf --find 2025 --replace 2026 --pages 1-2 --dry-run\n\n'
             "When the document's font lacks a letter you need, the closest standard\n"
             "font is used instead and the output says so. Check the result with\n"
-            "'pdf-tools render-page'. Scanned PDFs (images of text) can't be edited."
+            "'file-kit render-page'. Scanned PDFs (images of text) can't be edited."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )

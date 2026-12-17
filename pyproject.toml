@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "pdf-tools"
-version = "0.4.0"
-description = "Offline tools to merge, compress and redact PDFs, plus image background removal and image and video compression."
+name = "file-kit"
+version = "0.5.0"
+description = "Tools for PDFs, images and videos that run on your machine: merge, compress, edit and redact PDFs, remove image backgrounds, and compress images and videos."
 requires-python = ">=3.12"
 dependencies = [
     "numpy>=2.5.4",
@@ -16,7 +16,9 @@ dependencies = [
 ]
 
 [project.scripts]
-pdf-tools = "pdf_tools.cli:main"
+file-kit = "file_kit.cli:main"
+# The old name, so existing scripts and Homebrew installs keep working.
+pdf-tools = "file_kit.cli:main"
 
 [dependency-groups]
 dev = [

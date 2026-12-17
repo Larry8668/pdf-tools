@@ -7,8 +7,8 @@ import logging
 import sys
 from pathlib import Path
 
-from pdf_tools.compress_video import FFMPEG_PRESETS, compress_video
-from pdf_tools.formatting import format_bytes
+from file_kit.compress_video import FFMPEG_PRESETS, compress_video
+from file_kit.formatting import format_bytes
 
 
 def _parse_args() -> argparse.Namespace:

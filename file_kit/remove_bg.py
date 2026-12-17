@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageChops, ImageColor, ImageOps, UnidentifiedImageError
 
-from pdf_tools.merge import IMAGE_SUFFIXES
+from file_kit.merge import IMAGE_SUFFIXES
 
 logger = logging.getLogger(__name__)
 
@@ -91,14 +91,20 @@ _FLAT_DEFAULT_BG = (255, 255, 255)
 def model_dir() -> Path:
     """Folder that holds downloaded models.
 
-    ``PDF_TOOLS_MODEL_DIR`` wins, then ``$XDG_CACHE_HOME/pdf-tools/models``,
-    then ``~/.cache/pdf-tools/models``.
+    ``FILE_KIT_MODEL_DIR`` (or the older ``PDF_TOOLS_MODEL_DIR``) wins, then
+    ``$XDG_CACHE_HOME/file-kit/models``, then ``~/.cache/file-kit/models``.
+    Models already downloaded under the old ``pdf-tools`` name are reused rather
+    than fetched again.
     """
-    override = os.environ.get("PDF_TOOLS_MODEL_DIR")
+    override = os.environ.get("FILE_KIT_MODEL_DIR") or os.environ.get("PDF_TOOLS_MODEL_DIR")
     if override:
         return Path(override).expanduser()
-    cache = os.environ.get("XDG_CACHE_HOME") or "~/.cache"
-    return Path(cache).expanduser() / "pdf-tools" / "models"
+    cache = Path(os.environ.get("XDG_CACHE_HOME") or "~/.cache").expanduser()
+    current = cache / "file-kit" / "models"
+    legacy = cache / "pdf-tools" / "models"
+    if not current.exists() and legacy.is_dir():
+        return legacy
+    return current
 
 
 def ensure_model(name: str, *, download: bool = True) -> Path:

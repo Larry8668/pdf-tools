@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 
-from pdf_tools.merge import IMAGE_SUFFIXES
+from file_kit.merge import IMAGE_SUFFIXES
 
 logger = logging.getLogger(__name__)
 

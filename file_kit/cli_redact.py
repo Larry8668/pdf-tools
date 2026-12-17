@@ -7,7 +7,7 @@ import logging
 import sys
 from pathlib import Path
 
-from pdf_tools.redact import REDACTION_MODES, redact_pdf
+from file_kit.redact import REDACTION_MODES, redact_pdf
 
 
 def _parse_args() -> argparse.Namespace:

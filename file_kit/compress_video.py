@@ -8,7 +8,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from pdf_tools.formatting import format_bytes
+from file_kit.formatting import format_bytes
 
 logger = logging.getLogger(__name__)
 

@@ -1,8 +1,15 @@
-# PDF tools
+# File Kit
 
-Offline command-line tools for PDFs, images and videos. Everything runs on your machine; nothing is uploaded.
+Tools for PDFs, images and videos that run entirely on your device: remove image backgrounds, merge, compress, edit and redact PDFs, and compress images and videos. Nothing is uploaded.
 
-## Install
+Use them in two ways:
+
+- **In your browser** at **[filekit.leharaditya.com](https://filekit.leharaditya.com)**. Free, no sign-up, and your files never leave the tab.
+- **In the terminal**, with the `file-kit` command, described below.
+
+The website runs this repository's own Python code for its PDF tools (through [Pyodide](https://pyodide.org)), so both give the same results. See [web/README.md](web/README.md).
+
+## Install the CLI
 
 With Homebrew (macOS):
 
@@ -12,17 +19,17 @@ brew trust Larry8668/pdf-tools     # Homebrew 7+: third-party taps must be trust
 brew install pdf-tools
 ```
 
-This also installs `ffmpeg` and Python 3.13 if you don't have them. Update with `brew upgrade pdf-tools`.
+This also installs `ffmpeg` and Python 3.13 if you don't have them. Update with `brew upgrade pdf-tools`. The command is `file-kit`; the old name `pdf-tools` still works.
 
 From source, see [Development](docs/development.md), and put `uv run` in front of each command.
 
 ## Use
 
 ```bash
-pdf-tools merge a.pdf photo.png b.pdf -o merged.pdf
-pdf-tools edit-text offer.pdf --find "Jon Smith" --replace "John Smith" -o fixed.pdf
-pdf-tools                     # list every command, with examples
-pdf-tools help edit-text      # options for one command
+file-kit merge a.pdf photo.png b.pdf -o merged.pdf
+file-kit edit-text offer.pdf --find "Jon Smith" --replace "John Smith" -o fixed.pdf
+file-kit                     # list every command, with examples
+file-kit help edit-text      # options for one command
 ```
 
 | Command | What it does | Guide |

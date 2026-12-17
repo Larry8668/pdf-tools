@@ -7,7 +7,7 @@ import logging
 import sys
 from pathlib import Path
 
-from pdf_tools.redact_area import (
+from file_kit.redact_area import (
     AREA_REDACTION_MODES,
     PageArea,
     parse_area_expression,

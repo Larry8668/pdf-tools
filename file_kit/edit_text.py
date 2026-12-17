@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 import pymupdf
 
-from pdf_tools.remove_pages import parse_page_ranges
+from file_kit.remove_pages import parse_page_ranges
 
 logger = logging.getLogger(__name__)
 

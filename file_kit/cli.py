@@ -1,4 +1,4 @@
-"""CLI: `pdf-tools <command> ...`, a single entry point for every tool."""
+"""CLI: `file-kit <command> ...`, a single entry point for every tool."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import sys
 from dataclasses import dataclass
 from importlib.metadata import PackageNotFoundError, version
 
-PROG = "pdf-tools"
+PROG = "file-kit"
 
 
 @dataclass(frozen=True)
@@ -66,7 +66,7 @@ HELP_FLAGS = {"-h", "--help"}
 
 def _version() -> str:
     try:
-        return version("pdf-tools")
+        return version("file-kit")
     except PackageNotFoundError:
         return "unknown"
 
@@ -87,6 +87,7 @@ def overview() -> str:
         *(f"  {PROG} {COMMANDS[name].example}" for name in ("merge", "compress", "redact")),
         "",
         f"Run '{PROG} help <command>' (or '{PROG} <command> --help') for that command's options.",
+        "The same tools run in your browser at https://filekit.leharaditya.com",
         "Paths are relative to the current folder. Inputs are never modified; an existing",
         "output file is overwritten.",
     ]
@@ -106,7 +107,7 @@ def run(name: str, args: list[str]) -> int:
     cmd = COMMANDS.get(name)
     if cmd is None:
         return _unknown(name)
-    module = importlib.import_module(f"pdf_tools.{cmd.module}")
+    module = importlib.import_module(f"file_kit.{cmd.module}")
     # Each tool's argparse reads sys.argv; its first element becomes the usage line.
     sys.argv = [f"{PROG} {cmd.name}", *args]
     return module.main()

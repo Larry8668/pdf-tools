@@ -20,9 +20,9 @@ import pytest
 from PIL import Image
 
 from conftest import sha256
-from pdf_tools import remove_bg as rb
+from file_kit import remove_bg as rb
 
-PDF_TOOLS = Path(sys.executable).parent / "pdf-tools"
+FILE_KIT = Path(sys.executable).parent / "file-kit"
 
 
 def _write_fake_model(path):
@@ -51,7 +51,7 @@ def fake_model(tmp_path, monkeypatch):
     models = tmp_path / "models"
     models.mkdir()
     _write_fake_model(models / rb.MODELS[rb.DEFAULT_MODEL].filename)
-    monkeypatch.setenv("PDF_TOOLS_MODEL_DIR", str(models))
+    monkeypatch.setenv("FILE_KIT_MODEL_DIR", str(models))
     return models
 
 
@@ -205,7 +205,7 @@ def test_missing_input(tmp_path):
 
 
 def test_no_download_when_model_missing(square_photo, tmp_path, monkeypatch):
-    monkeypatch.setenv("PDF_TOOLS_MODEL_DIR", str(tmp_path / "empty"))
+    monkeypatch.setenv("FILE_KIT_MODEL_DIR", str(tmp_path / "empty"))
     with pytest.raises(FileNotFoundError, match="not downloaded"):
         rb.remove_backgrounds([square_photo], tmp_path / "o.png", download=False)
 
@@ -217,7 +217,7 @@ def _point_model_at(monkeypatch, tmp_path, payload: bytes, sha: str):
     source.write_bytes(payload)
     model = dataclasses.replace(rb.MODELS["isnet"], url=source.as_uri(), sha256=sha)
     monkeypatch.setitem(rb.MODELS, "isnet", model)
-    monkeypatch.setenv("PDF_TOOLS_MODEL_DIR", str(tmp_path / "cache"))
+    monkeypatch.setenv("FILE_KIT_MODEL_DIR", str(tmp_path / "cache"))
     return tmp_path / "cache" / model.filename
 
 
@@ -236,11 +236,23 @@ def test_download_with_bad_checksum_leaves_nothing(tmp_path, monkeypatch):
 
 
 def test_model_dir_env(monkeypatch, tmp_path):
+    monkeypatch.delenv("FILE_KIT_MODEL_DIR", raising=False)
     monkeypatch.delenv("PDF_TOOLS_MODEL_DIR", raising=False)
     monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
-    assert rb.model_dir() == tmp_path / "pdf-tools" / "models"
-    monkeypatch.setenv("PDF_TOOLS_MODEL_DIR", "/somewhere")
+    assert rb.model_dir() == tmp_path / "file-kit" / "models"
+    monkeypatch.setenv("FILE_KIT_MODEL_DIR", "/somewhere")
     assert str(rb.model_dir()) == "/somewhere"
+
+
+def test_model_dir_reuses_pdf_tools_cache(monkeypatch, tmp_path):
+    monkeypatch.delenv("FILE_KIT_MODEL_DIR", raising=False)
+    monkeypatch.delenv("PDF_TOOLS_MODEL_DIR", raising=False)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
+    legacy = tmp_path / "pdf-tools" / "models"
+    legacy.mkdir(parents=True)
+    assert rb.model_dir() == legacy
+    monkeypatch.setenv("PDF_TOOLS_MODEL_DIR", "/old")
+    assert str(rb.model_dir()) == "/old"
 
 
 # edge refinement maths
@@ -285,7 +297,7 @@ def test_strip_processing_matches_whole_image(monkeypatch):
 def test_cli_end_to_end(fake_model, square_photo, tmp_path):
     out = tmp_path / "cli.png"
     result = subprocess.run(
-        [PDF_TOOLS, "image-remove-bg", str(square_photo),
+        [FILE_KIT, "image-remove-bg", str(square_photo),
          "-o", str(out)],
         capture_output=True, text=True,
     )
@@ -296,7 +308,7 @@ def test_cli_end_to_end(fake_model, square_photo, tmp_path):
 
 def test_cli_error_exit_code(tmp_path):
     result = subprocess.run(
-        [PDF_TOOLS, "image-remove-bg", str(tmp_path / "nope.jpg"),
+        [FILE_KIT, "image-remove-bg", str(tmp_path / "nope.jpg"),
          "-o", str(tmp_path / "o.png")],
         capture_output=True, text=True,
     )
