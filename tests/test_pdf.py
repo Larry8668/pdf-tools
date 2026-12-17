@@ -7,7 +7,7 @@ import pytest
 from PIL import Image
 
 from conftest import page_count, page_text, sha256
-from pdf_tools import (
+from file_kit import (
     compress_pdf,
     merge_files,
     parse_page_ranges,
@@ -16,7 +16,7 @@ from pdf_tools import (
     remove_pages,
     render_page,
 )
-from pdf_tools.redact_area import parse_area_expression, parse_pixel_rect
+from file_kit.redact_area import parse_area_expression, parse_pixel_rect
 
 
 # merge

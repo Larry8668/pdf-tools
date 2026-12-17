@@ -19,9 +19,9 @@ import pypdf
 import pytest
 
 from conftest import sha256
-from pdf_tools.edit_text import _cff_kind, edit_text
+from file_kit.edit_text import _cff_kind, edit_text
 
-PDF_TOOLS = Path(sys.executable).parent / "pdf-tools"
+FILE_KIT = Path(sys.executable).parent / "file-kit"
 
 
 def make(path: Path, lines, *, embed: str | None = None, subset: bool = False,
@@ -429,7 +429,7 @@ def test_cli(tmp_path):
     src = make(tmp_path / "a.pdf", [(30, 60, "Name: Jon", 14)])
     out = tmp_path / "o.pdf"
     result = subprocess.run(
-        [PDF_TOOLS, "edit-text", src, "--find", "Jon", "--replace", "John", "-o", out],
+        [FILE_KIT, "edit-text", src, "--find", "Jon", "--replace", "John", "-o", out],
         capture_output=True, text=True,
     )
     assert result.returncode == 0, result.stderr
@@ -443,6 +443,6 @@ def test_cli(tmp_path):
 ])
 def test_cli_usage_errors(tmp_path, args, message):
     src = make(tmp_path / "a.pdf", [(30, 60, "Name: Jon", 14)])
-    result = subprocess.run([PDF_TOOLS, "edit-text", src, *args], capture_output=True, text=True)
+    result = subprocess.run([FILE_KIT, "edit-text", src, *args], capture_output=True, text=True)
     assert result.returncode == 2
     assert message in result.stderr

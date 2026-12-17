@@ -9,7 +9,7 @@ import pytest
 from PIL import Image
 
 from conftest import sha256
-from pdf_tools import compress_image, compress_video, pad_image_to_square
+from file_kit import compress_image, compress_video, pad_image_to_square
 
 
 # image-pad-square

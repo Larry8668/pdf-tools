@@ -7,7 +7,7 @@ Fix a word or name in a PDF, such as a misspelled name, without going back to th
 **1. Preview the change.** `--dry-run` lists every place that would change and writes nothing:
 
 ```bash
-pdf-tools edit-text offer.pdf --find "Jon Smith" --replace "John Smith" --dry-run
+file-kit edit-text offer.pdf --find "Jon Smith" --replace "John Smith" --dry-run
 ```
 
 ```
@@ -22,13 +22,13 @@ If it says `No match`, copy the text exactly as it appears in the PDF; see [Trou
 **2. Write the fixed copy.**
 
 ```bash
-pdf-tools edit-text offer.pdf --find "Jon Smith" --replace "John Smith" -o offer-fixed.pdf
+file-kit edit-text offer.pdf --find "Jon Smith" --replace "John Smith" -o offer-fixed.pdf
 ```
 
 **3. Check the result.** Open `offer-fixed.pdf`, or render a page to an image:
 
 ```bash
-pdf-tools render-page offer-fixed.pdf --page 1 -o page-1.png
+file-kit render-page offer-fixed.pdf --page 1 -o page-1.png
 ```
 
 Read any line that says `used instead because ...`: the document's font lacked a letter you needed, so a close standard font was used. That difference can be visible up close.
@@ -62,4 +62,4 @@ Every match on the chosen pages is changed.
 - **Paragraphs don't reflow.** A much longer replacement in a full-width line will be squeezed or overflow; shorten it or edit the source document.
 - **"Select all" order:** edited lines are redrawn, so selecting all text in a viewer may list them after the rest of the page. Searching and copying the line itself work normally.
 
-All options: `pdf-tools help edit-text`. Back to the [README](../README.md).
+All options: `file-kit help edit-text`. Back to the [README](../README.md).
