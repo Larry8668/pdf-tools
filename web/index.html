@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>File Kit: free tools for images, PDFs and video</title>
+    <meta name="description" content="Remove image backgrounds, merge, compress, edit and redact PDFs, and compress images and videos. Free, no sign-up, and your files never leave your device." />
+    <meta name="theme-color" content="#0b0b10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta property="og:title" content="File Kit" />
+    <meta property="og:description" content="Free file tools that run in your browser. Remove backgrounds, edit PDFs, compress anything. Your files never leave your device." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="/" class="brand" data-link>
+        <img src="/favicon.svg" alt="" width="28" height="28" />
+        <span>File Kit</span>
+      </a>
+      <nav class="topnav">
+        <button type="button" class="search-btn" id="open-palette" aria-label="Find a tool">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Find a tool</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <a href="https://github.com/Larry8668/pdf-tools" target="_blank" rel="noopener" class="gh" aria-label="Source on GitHub">
+          <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </nav>
+    </header>
+    <main id="app"></main>
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="/favicon.svg" alt="" width="22" height="22" />
+          <span>File Kit</span>
+        </div>
+        <p>Free tools that run in your browser. Your files are never uploaded.</p>
+        <p class="footer-links">
+          <a href="/downloads" data-link>Downloads on this device</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/Larry8668/pdf-tools#install-the-cli" target="_blank" rel="noopener">Command-line version</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/Larry8668/pdf-tools" target="_blank" rel="noopener">Source</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://leharaditya.com" target="_blank" rel="noopener">leharaditya.com</a>
+        </p>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
